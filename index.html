@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Beyond | Travel Agency</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body {font-family:Arial,sans-serif;background:#f4f7f9;color:#243447}
+header {background:#102b46;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+header h1 {font-size:25px} nav {display:flex;flex-wrap:wrap;gap:20px} nav a {color:white;text-decoration:none} nav a:hover {color:#62d8ad}
+.hero {min-height:550px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;padding:30px}
+.hero h2 {font-size:clamp(32px,6vw,60px);margin-bottom:20px} .hero p {font-size:20px;margin-bottom:30px}
+button,.button {display:inline-block;background:#168565;color:white;padding:14px 25px;border:none;border-radius:7px;cursor:pointer;font-size:16px;text-decoration:none} button:hover,.button:hover {background:#10634b}
+section {padding:65px 7%} .section-title {text-align:center;font-size:32px;margin-bottom:15px} .subtitle {text-align:center;margin-bottom:35px;color:#64748b}
+.destination-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px} .card {background:white;border-radius:12px;overflow:hidden;box-shadow:0 5px 20px #00000012} .card img {width:100%;height:230px;object-fit:cover} .card-content {padding:25px} .card h3 {margin-bottom:12px;font-size:24px} .card p {line-height:1.6;margin-bottom:15px} .price {color:#168565;font-weight:bold;font-size:22px}
+.packages,.contact {background:#e4f1ed} .package-card {background:white;padding:30px;border-radius:12px} .package-card h3 {margin-bottom:20px} .package-card ul {padding-left:20px;line-height:2;margin-bottom:20px}
+.form-container {background:white;max-width:500px;margin:auto;padding:35px;border-radius:12px;box-shadow:0 5px 20px #00000012} label {display:block;margin-bottom:8px} input,select,textarea {width:100%;padding:13px;margin-bottom:20px;border:1px solid #cbd5e1;border-radius:6px;font-size:15px} .form-container button {width:100%} .message {margin-top:15px;text-align:center;line-height:1.5} .contact {text-align:center} .contact p {margin:15px 0} footer {background:#102b46;color:white;text-align:center;padding:25px}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}.hero{min-height:420px}section{padding:40px 5%}}
+</style>
+</head>
+<body>
+<header><h1>Explore Beyond</h1><nav><a href="#home">Home</a><a href="#destinations">Destinations</a><a href="#packages">Packages</a><a href="#register">Sign Up</a><a href="#login">Login</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero" id="home"><h2>Your Next Adventure Starts Here</h2><p>Discover extraordinary destinations and create unforgettable memories.</p><a class="button" href="#destinations">Explore Destinations</a></section>
+<section id="destinations"><h2 class="section-title">Popular Destinations</h2><p class="subtitle">Choose your next travel experience.</p><div class="destination-grid">
+<article class="card"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800" alt="Paris, France"><div class="card-content"><h3>Paris, France</h3><p>Explore iconic landmarks, charming streets and authentic French cuisine.</p><p class="price">From $1,299</p><button onclick="bookTrip('Paris')">Book Now</button></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800" alt="Scenic mountain landscape in Italy"><div class="card-content"><h3>Italy</h3><p>Discover breathtaking landscapes, historic towns and traditional food.</p><p class="price">From $1,599</p><button onclick="bookTrip('Italy')">Book Now</button></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800" alt="Tokyo, Japan"><div class="card-content"><h3>Tokyo, Japan</h3><p>Experience modern technology, ancient traditions and incredible Japanese culture.</p><p class="price">From $1,899</p><button onclick="bookTrip('Tokyo')">Book Now</button></div></article>
+</div></section>
+<section class="packages" id="packages"><h2 class="section-title">Travel Packages</h2><p class="subtitle">Find the perfect package for your budget.</p><div class="destination-grid">
+<article class="package-card"><h3>Economy Package</h3><ul><li>Round-trip flights</li><li>Standard accommodation</li><li>Airport transfer</li><li>Customer support</li></ul><button onclick="choosePackage('Economy')">Select Package</button></article>
+<article class="package-card"><h3>Premium Package</h3><ul><li>Round-trip flights</li><li>Four-star hotel</li><li>Breakfast included</li><li>Guided tours</li></ul><button onclick="choosePackage('Premium')">Select Package</button></article>
+<article class="package-card"><h3>Luxury Package</h3><ul><li>Business class flights</li><li>Five-star accommodation</li><li>Private transportation</li><li>Personal travel guide</li></ul><button onclick="choosePackage('Luxury')">Select Package</button></article>
+</div></section>
+<section id="register"><h2 class="section-title">Create Your Account</h2><p class="subtitle">Sign up and start planning your next trip.</p><div class="form-container"><form id="registerForm">
+<label for="name">Full Name</label><input type="text" id="name" placeholder="Enter your full name" required>
+<label for="email">Email Address</label><input type="email" id="email" placeholder="Enter your email address" required>
+<label for="destination">Preferred Destination</label><select id="destination" required><option value="">Select a destination</option><option value="Paris">Paris</option><option value="Italy">Italy</option><option value="Tokyo">Tokyo</option></select>
+<label for="package">Travel Package</label><select id="package" required><option value="">Select a package</option><option value="Economy">Economy</option><option value="Premium">Premium</option><option value="Luxury">Luxury</option></select>
+<label for="password">Password</label><input type="password" id="password" placeholder="Create a password" minlength="8" required><button type="submit">Create Account</button><p class="message" id="registerMessage" aria-live="polite"></p>
+</form></div></section>
+<section id="login"><h2 class="section-title">Welcome Back</h2><p class="subtitle">Sign in to access your account.</p><div class="form-container"><form id="loginForm"><label for="loginEmail">Email Address</label><input type="email" id="loginEmail" placeholder="Enter your email" required><label for="loginPassword">Password</label><input type="password" id="loginPassword" placeholder="Enter your password" required><button type="submit">Sign In</button><p class="message" id="loginMessage" aria-live="polite"></p></form></div></section>
+<section class="contact" id="contact"><h2 class="section-title">Get in Touch</h2><p>Do you have any questions about your next trip?</p><p>Email: contact@example.com</p><p>Monday to Friday — 9 AM to 6 PM</p><a class="button" href="mailto:contact@example.com">Contact Us</a></section>
+</main><footer><p>&copy; 2026 Explore Beyond. All rights reserved.</p></footer>
+<script>
+// Automatically select a destination.
+function bookTrip(destination) {document.getElementById('destination').value=destination;document.getElementById('register').scrollIntoView({behavior:'smooth'});}
+// Automatically select a travel package.
+function choosePackage(packageName) {document.getElementById('package').value=packageName;document.getElementById('register').scrollIntoView({behavior:'smooth'});}
+// Handle registration form submission.
+document.getElementById('registerForm').addEventListener('submit',function(event){event.preventDefault();const name=document.getElementById('name').value;const message=document.getElementById('registerMessage');message.style.color='green';message.textContent='Thank you, '+name+'! Your form has been validated. Account creation requires a database connection.';document.getElementById('password').value='';});
+// Handle login form submission.
+document.getElementById('loginForm').addEventListener('submit',function(event){event.preventDefault();const message=document.getElementById('loginMessage');message.style.color='#64748b';message.textContent='Authentication is not connected yet. We will configure Supabase in the next stage.';document.getElementById('loginPassword').value='';});
+</script>
+</body>
+</html>
